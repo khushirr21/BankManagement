@@ -12,14 +12,9 @@ import java.sql.SQLException;
                 "root";
 
         private static final String PASSWORD =
-                "Your_password";
+                "mysql@2327";
 
         public static Connection getConnection() throws SQLException {
-            try {
-                Class.forName("com.mysql.cj.jdbc.Driver");
-            } catch (ClassNotFoundException e) {
-                e.printStackTrace();
-            }
 
             return DriverManager.getConnection(
                     URL,

@@ -7,10 +7,10 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        try {
+        try (Connection con = DBConnection.getConnection())
+        {//create connection
 
-            // Create database connection
-            Connection con = DBConnection.getConnection();
+
 
             // Create BankService object
             BankService bank = new BankService(con);
@@ -21,6 +21,7 @@ public class Main {
             System.out.println("4. Withdraw");
             System.out.println("5. Check Balance");
             System.out.println("6. Transaction History");
+            System.out.println("7. Money Transfer");
 
             System.out.print("Enter choice: ");
             int choice = sc.nextInt();
@@ -54,8 +55,6 @@ public class Main {
                 System.out.print("Customer ID: ");
                 int customerId = sc.nextInt();
 
-                System.out.print("Account Number: ");
-                String accountNumber = sc.next();
 
                 System.out.print("Account Type: ");
                 String accountType = sc.next();
@@ -65,7 +64,6 @@ public class Main {
 
                 Account account = new Account(
                         customerId,
-                        accountNumber,
                         accountType,
                         balance
                 );
@@ -109,6 +107,19 @@ public class Main {
                 String accountNumber = sc.next();
 
                 bank.getTransactionHistory(accountNumber);
+            }
+            else if (choice == 7) {
+
+                System.out.print("Sender Account Number: ");
+                int senderAccount = sc.nextInt();
+
+                System.out.print("Receiver Account Number: ");
+                int receiverAccount = sc.nextInt();
+
+                System.out.print("Amount to Transfer: ");
+                double amount = sc.nextDouble();
+
+                bank.transferMoney(senderAccount, receiverAccount, amount);
             }
 
         } catch (Exception e) {
